@@ -1,5 +1,9 @@
 export default defineCachedEventHandler(
   async (event) => {
+    setResponseHeaders(event, {
+      "access-control-allow-origin": "*",
+    });
+
     const client = useRestClient();
 
     const path = getRouterParam(event, "path");
